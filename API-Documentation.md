@@ -139,7 +139,7 @@ Releases all resources used by the library. Note: This will also close all conte
 
 ## CreateGPUContext(GPUDevice*)
 ```C++
-void CreateGPUContext(GPUDevice* Device);
+bool CreateGPUContext(GPUDevice* Device);
 ```
 Creates an GPU context for the specified GPU device. **WARNING**: Must only be called from the **MAIN THREAD**.<br>
 **NOTE**: It doesn't matter from which thread you called **Initialize()** from, this **STILL** requires you to call it from the applications main thread.<br>
@@ -148,6 +148,9 @@ This is a limitation I cannot remove because of GLFW.<br>
 <br>
 **Params**:
 * [in] Device - GPU device from which to create the GPU context.
+
+**Returns**:
+* A 1(true) if it was successful or a 0(false) if it wasn't.
 <br><br>
 
 ## DisposeGPUContext(GPUDevice*)
