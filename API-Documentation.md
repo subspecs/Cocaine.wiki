@@ -321,5 +321,29 @@ Saves a compiled program binary to memory. Only works if called on a thread that
 
 **Returns**:
 * The byte count written to **Buffer**.
+<br><br>
 
+## SetActiveGPUContext(GPUDevice*);
+```C++
+void SetActiveGPUContext(GPUDevice* Device);
+```
+Sets the currently active GPU context on the calling thread.<br>
+<br>
+**Params**:
+* [in] Device - An GPU device which to make active on the current thread.
+<br><br>
 
+## RunComputeProgram(unsigned int, int*, long long, bool);
+```C++
+bool RunComputeProgram(unsigned int Program, int* GPUDeviceLimits, long long ProcessCount, bool PreciseCycleCount);
+```
+Runs a specific Compute Shader Program on the currently active GPU context on the calling thread.<br>
+<br>
+**Params**:
+* [in] Program - An program object where the program is stored.
+* [in] GPUDeviceLimits - GPU device limits which you get from your GPUDevice object. These are used to optimize program execution on the GPU.
+* [in] ProcessCount - How many times to run specified program. Think of it as 'for' cycle iterations.
+* [in] PreciseCycleCount - Because of complicated math, sometimes the **ProcessCount** can be exceeded in favor of speed. From my testing, this doesn't affect program inputs/outputs or stability at all. But just in-case, I added an bool(1(true) or 0(false)) so you can specify this.
+
+**Returns**:
+* A 1(true) if the program run was successful or a 0(false) if it wasn't.
