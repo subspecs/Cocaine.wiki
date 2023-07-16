@@ -100,7 +100,18 @@ Gets the passed nanoseconds count from a TimeStamp.<br>
 **Returns**:
 * Calculated nanoseconds from given timestamp.
 
-
+<br><br><br>
+# Declerations (gpu_methods.h)
+## struct GPUDevice
+```C++
+typedef struct GPUDevice { void* GPUContext; void* GPUMonitor; char* DisplayName; int GPUDeviceLimits[3]; } GPUDevice;
+```
+<br><br>
+**Fields**:
+* GPUContext - An pointer to the created GPU context if any.
+* GPUMonitor - An pointer to the monitor of the created GPU context if any.
+* DisplayName - A human readable display name of the GPU device.
+* GPUDeviceLimits - GPU device processing limitations.
 
 <br><br><br>
 # Method Calls (gpu_methods.h)
@@ -167,6 +178,29 @@ Gets the internal **RAW** pointer of the currently detected GPU devices.<br>
 * The detected GPU device count.
 
 <br><br><br>
+# Declerations (api_methods.h)
+## struct GPUBuffer 
+```C++
+typedef struct GPUBuffer { unsigned int Buffer; int BufferID; } GPUBuffer;
+```
+<br><br>
+**Fields**:
+* Buffer - An pointer/ID to the created GPU buffer.
+* BufferID - The buffer ID used when the buffer was created.
+<br><br>
+
+## enum GPUBufferTypes 
+```C++
+typedef enum GPUBufferTypes { NoReadWrite, Read, FastRead, ReadWrite } GPUBufferTypes;
+```
+<br><br>
+**Values**:
+* NoReadWrite - Bufer is intended to be neither read nor written to outside of the shader program.
+* Read - Buffer is read-only and when read reads directly from GPU memory.
+* FastRead - Buffer is read-only and the buffers contents are stored within a copy buffer in RAM, making reading fast but consumes 'ByteCount' bytes of extra RAM to create.
+* ReadWrite - Buffer is in read-write mode, you can read-write at leisure, but note it will read-write to GPU memory directly so it might be slower.
+
+<br><br><br>
 # Method Calls (api_methods.h)
 ## AllocateGPUBuffer(GPUBufferTypes, int, void*, long long);
 ```C++
@@ -222,4 +256,70 @@ Read from the GPU buffer(VRAM) into a specified byte buffer(RAM) on the currentl
 * [in] Buffer - An byte buffer to read the data into.
 * [in] GPUBufferOffset - The byte based offset to read from on the GPU buffer(VRAM).
 * [in] Count - The amount of bytes to read from the GPU buffer(VRAM).
+<br><br>
+
+## WriteToGPUBuffer(GPUBuffer*, void*, long long, long long);
+```C++
+void WriteToGPUBuffer(GPUBuffer* GPUBuffer, void* Buffer, long long GPUBufferOffset, long long Count);
+```
+Write to the GPU buffer(VRAM) from a specified byte buffer(RAM) on the currently active GPU context on the calling thread.<br>
+**NOTE**: **GPUBuffer** struct declaration can be found in the **api_methods.h** header file.<br>
+<br>
+**Params**:
+* [in] GPUBuffer - An GPU buffer to write to.
+* [in] Buffer - An byte buffer to read the data from.
+* [in] GPUBufferOffset - The byte based offset to write to on the GPU buffer(VRAM).
+* [in] Count - The amount of bytes to write to the GPU buffer(VRAM).
+<br><br>
+
+## CompileProgram(const char* const*, unsigned int*);
+```C++
+bool CompileProgram(const char* const* ShaderCode, unsigned int* OutProgram);
+```
+Compile a string/char based GLSL compute shader program on the currently active GPU context on the calling thread.<br>
+**NOTE**: Use **RegisterOnShaderCompileErrorMethod** method for error checking. For how to actually use buffers previously allocated check the [example](https://github.com/subspecs/Cocaine/blob/master/examples/basicexample.c) use.<br><br>
+**WARNING**: This method might fail on some GPU's, this is because:<br>
+a) The GPU is so bad/old/random af that it doesn't support compiling. (Check your error callbacks for a specific error message.)<br>
+b) For some retarded af reason some GPU's (Intel for instance) have slightly different GLSL shader syntax. Follow the shader error callbacks to see what it complains about and fix it.<br><br>
+
+**WE DO NOT PROVIDE GLSL SHADER COURSES SINCE WE DIDN'T DESIGN NOR MADE IT, LOOK FOR OTHER SOURCES ON THAT.**<br>
+**ANY ISSUES WE SEE RELATING TO GLSL SHADERS WE WILL AUTOMATICALLY CLOSE AND IGNORE.**<br>
+**YOU HAVE BEEN WARNED!**<br>
+<br>
+**Params**:
+* [in] ShaderCode - Compute Shader program text to pass in.
+* [out] OutProgram - A pointer where to store our compiled compute shader program.
+
+**Returns**:
+* A 1(true) if compilation was successful or a 0(false) if it wasn't. Again, use **RegisterOnShaderCompileErrorMethod** method for error checking.
+<br><br>
+
+## LoadComputeProgram(unsigned char*, int, GLuint*);
+```C++
+bool LoadComputeProgram(unsigned char* Buffer, int Count, unsigned int* Program);
+```
+Loads a pre-compiled program binary from memory. Only works if called on a thread that has an active GPU context!<br>
+<br>
+**Params**:
+* [in] Buffer - A memory buffer where the binary program is stored.
+* [in] Count - Byte count of the binary program.
+* [out] Program - A pointer where we should store our loaded program.
+
+**Returns**:
+* A 1(true) if successful or a 0(false) if it wasn't.
+<br><br>
+
+## SaveComputeProgram(unsigned int, unsigned char*);
+```C++
+int SaveComputeProgram(unsigned int Program, unsigned char* Buffer);
+```
+Saves a compiled program binary to memory. Only works if called on a thread that has an active GPU context!<br>
+<br>
+**Params**:
+* [in] Program - An program object where the program is stored.
+* [out] Buffer - A memory buffer of where to store our program.
+
+**Returns**:
+* The byte count written to **Buffer**.
+
 
