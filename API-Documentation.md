@@ -137,6 +137,24 @@ void ReleaseResources(void);
 Releases all resources used by the library. Note: This will also close all contexts as well.<br>
 <br><br>
 
+## BindGPUContextOnThread(GPUDevice*)
+```C++
+void BindGPUContextOnThread(GPUDevice* Device);
+```
+Binds the GPU context on the current calling thread.<br>
+**GPUDevice** struct declaration can be found in the **gpu_methods.h** header file.<br>
+<br>
+**Params**:
+* [in] Device - GPU device which to bind on the thread.
+<br><br>
+
+## UnbindGPUContextOnThread(void)
+```C++
+void UnbindGPUContextOnThread(void);
+```
+Unbinds the GPU context on the current calling thread.<br>
+<br><br>
+
 ## CreateGPUContext(GPUDevice*)
 ```C++
 bool CreateGPUContext(GPUDevice* Device);
