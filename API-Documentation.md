@@ -104,7 +104,7 @@ Gets the passed nanoseconds count from a TimeStamp.<br>
 # Declerations (gpu_methods.h)
 ## struct GPUDevice
 ```C++
-typedef struct GPUDevice { void* GPUContext; void* GPUMonitor; char* DisplayName; int GPUDeviceLimits[3]; } GPUDevice;
+typedef struct GPUDevice { void* GPUContext; void* GPUMonitor; char* DisplayName; char*MonitorName; int GPUDeviceLimits[3]; } GPUDevice;
 ```
 <br><br>
 **Fields**:
