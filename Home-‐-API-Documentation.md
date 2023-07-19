@@ -275,9 +275,9 @@ Write to the GPU buffer(VRAM) from a specified byte buffer(RAM) on the currently
 * [in] Count - The amount of bytes to write to the GPU buffer(VRAM).
 <br><br>
 
-## CompileProgram(const char* const*, unsigned int*);
+## CompileProgram(char*, unsigned int*);
 ```C++
-bool CompileProgram(const char* const* ShaderCode, unsigned int* OutProgram);
+bool CompileProgram(char* ShaderCode, unsigned int* OutProgram);
 ```
 Compile a string/char based GLSL compute shader program on the currently active GPU context on the calling thread.<br>
 **NOTE**: Use **RegisterOnShaderCompileErrorMethod** method for error checking. For how to actually use buffers previously allocated check the [example](https://github.com/subspecs/Cocaine/blob/master/examples/basicexample.c) use.<br><br>
